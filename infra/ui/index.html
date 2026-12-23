@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LGTM Industries</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><span class="logo"><b>✓ LGTM</b> Industries</span> <span class="muted">We merge. You worry.</span> <a id="github" target="_blank" rel="noopener" hidden>View on GitHub ↗</a></div>
+      <div>
+        <span id="usage" hidden></span>
+        <button class="quiet" id="new-issue">+ New issue</button>
+        <button class="quiet" id="design">DESIGN.md</button>
+        <button class="quiet" id="settings">Settings</button>
+        <button class="quiet" id="help" aria-label="What is this screen?">?</button>
+      </div>
+    </header>
+    <section id="control" class="stopped" aria-live="polite">
+      <span class="lamp"></span>
+      <div class="grow"><small class="muted" id="where"></small><b id="title"></b><span id="text"></span> <span id="review"></span></div>
+      <button class="big go" id="run">▶ Play</button>
+      <button class="big pause" id="pause">❚❚ Pause</button>
+      <button class="big stop" id="stop">■ Stop</button>
+    </section>
+    <p id="trouble" role="alert" hidden></p>
+    <main>
+      <aside id="plan">
+        <details class="panel" id="pm" open><summary><h2>Product manager <span class="muted" id="pm-note"></span></h2></summary><div class="body">
+          <div id="log" aria-live="polite"></div>
+          <div id="chips"></div>
+          <form id="ask"><textarea id="ask-text" rows="2" placeholder="Ask about the plan…" aria-label="Message to the product manager"></textarea><button>Send</button></form>
+        </div></details>
+        <div class="split" id="split-pm" role="separator" tabindex="0" aria-orientation="horizontal" aria-label="Height of the product manager" title="Drag to resize. Double-click for the default size."></div>
+        <div class="cols">
+          <details class="panel" id="backlog-window" open><summary><h2>Backlog <span id="count" class="muted"></span> <span class="muted if-open">· drag into a sprint →</span></h2></summary><div class="body">
+            <div class="filters">
+              <input id="search" placeholder="Search…" aria-label="Search the backlog" />
+              <select id="kind" aria-label="Kind"><option value="">All</option><option value="feature">Features</option><option value="bug">Bugs</option></select>
+              <select id="level" aria-label="Priority"><option value="">Priority</option><option value="4+">4 and up</option><option value="5">5 · very high</option><option value="4">4 · high</option><option value="3">3 · medium</option><option value="2">2 · low</option><option value="1">1 · very low</option><option value="none">not set</option></select>
+              <select id="big" aria-label="Complexity"><option value="">Complexity</option><option>small</option><option>medium</option><option>large</option><option value="none">not set</option></select>
+              <select id="order" aria-label="Order"><option value="priority">By priority</option><option value="simple">Smallest first</option><option value="complex">Largest first</option><option value="votes">Most wanted</option><option value="number">By number</option><option value="newest">Newest first</option></select>
+              <button class="quiet" id="prioritize"></button>
+            </div>
+            <div id="backlog" class="drop"></div>
+            <details id="rejected"><summary></summary><div></div></details>
+          </div></details>
+          <div class="split" id="split-cols" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the backlog" title="Drag to resize. Double-click for the default size."></div>
+          <details class="panel" id="sprints-window" open><summary><h2>Sprints <span class="muted" id="sprints-note"></span></h2></summary><div class="body">
+            <div id="sprints"></div>
+          </div></details>
+        </div>
+      </aside>
+      <div class="split" id="split-side" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Width of the plan side" title="Drag to resize. Double-click for the default size."></div>
+      <div>
+        <section class="panel" id="needs" hidden><h2>Needs you</h2><div></div></section>
+        <section class="panel" id="floor-panel">
+          <h2>Floor</h2>
+          <div id="floor"></div>
+          <div id="release"></div>
+        </section>
+        <details class="panel" id="happened" open><summary><h2>What happened <span class="muted if-open">on this laptop, newest first. Click a line for more</span> <span class="muted if-folded" id="latest"></span></h2></summary><ol id="events"></ol></details>
+        <details class="panel" id="tree"><summary><h2>Git tree <span class="muted if-open">main, its versions, and what is being built now. Click a commit to see what it changed</span></h2></summary><a id="github-tree" target="_blank" rel="noopener" hidden>View on GitHub ↗</a><div></div></details>
+      </div>
+    </main>
+    <p id="toast" role="status" hidden></p>
+    <dialog id="dialog"><form method="dialog"><h2 id="dialog-title"></h2><button class="quiet" aria-label="Close">✕</button></form><div id="dialog-body"></div></dialog>
+    <dialog id="welcome">
+      <h2>Welcome to LGTM Industries</h2>
+      <p><b>We merge. You worry.</b></p>
+      <p>LGTM means “looks good to me”: what people write when they approve a change without really reading it.</p>
+      <p>This is your software factory. You choose bugs and features. An agent takes them one at a time, works on each in its own copy of the product, and its change goes into the main version. Nobody is at the keyboard. Before a merge, the factory checks only the code's style and types. Nobody checks that it works.</p>
+      <ol>
+        <li><b>Plan.</b> Put issues in a sprint, with the product manager's help.</li>
+        <li><b>Build.</b> Press Play. The product manager checks the sprint first. Then watch each issue move along the floor.</li>
+        <li><b>Try.</b> When all are merged, you get a release candidate. Download it, run it, use it.</li>
+        <li><b>Release</b> it, or report a problem and it goes back to the factory.</li>
+      </ol>
+      <p>This is a very simple factory: one agent does everything. <b>Making it better is your job</b>, in <code>pipeline.py</code>, <code>release.py</code> and <code>prompts/</code>.</p>
+      <p><b>Pause</b> lets the current step finish. <b>Stop</b> ends the agent now, and its issue goes back to the queue. The agents use your own Claude or Codex plan, so stop the factory when you aren't watching.</p>
+      <form method="dialog"><button class="big go">Got it</button></form>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>

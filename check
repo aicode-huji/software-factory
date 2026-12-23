@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+"""The tests of the factory itself: each file of tests/ in a process of its own, all at the same time."""
+
+import subprocess
+import sys
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def run(file: Path) -> bool:
+    command = [sys.executable, "-m", "unittest", "-q", f"tests.{file.stem}"]
+    done = subprocess.run(command, cwd=HERE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    print(f"{'ok    ' if done.returncode == 0 else 'FAILED'} {file.stem}", flush=True)
+    if done.returncode:
+        print(done.stdout, flush=True)
+    return done.returncode == 0
+
+
+with ThreadPoolExecutor() as pool:
+    passed = list(pool.map(run, sorted((HERE / "tests").glob("test_*.py"))))
+sys.exit(0 if all(passed) else 1)
